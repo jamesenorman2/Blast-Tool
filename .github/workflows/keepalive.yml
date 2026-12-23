@@ -1,13 +1,45 @@
-# Backup keep-alive, independent of Vercel: pings the live /api/keepalive endpoint (which queries
-# both Supabase projects) every 3 days. If it fails, GitHub emails the repo owner about the failed run.
+# Keeps both free Supabase projects awake: queries each one directly every 4 hours, independent of
+# the daily Vercel cron. If a check fails, it opens a GitHub issue, which emails the repo owner.
 name: Supabase keep-alive
 on:
   schedule:
-    - cron: '17 7 */3 * *'
+    - cron: '23 1,5,9,13,17,21 * * *'
   workflow_dispatch:
+  push:
+    branches: [claude/pensive-goodall-co78kg]
+    paths: [.github/workflows/keepalive.yml, scripts/keepalive.js, api/keepalive.js]
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency: supabase-keepalive
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Supabase keep-alive is failing
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - name: Ping keep-alive endpoint
-        run: curl --fail --silent --show-error --retry 3 --retry-delay 10 https://blast-tool-one.vercel.app/api/keepalive
+      - uses: actions/checkout@v4
+      - name: Query both Supabase projects
+        run: node scripts/keepalive.js
+      - name: Check the live site's own keep-alive
+        run: curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 10 https://blast-tool-one.vercel.app/api/keepalive
+      - name: Raise an alert
+        if: failure()
+        run: |
+          n=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          msg="A Supabase check-in failed, so a project may be paused or about to be. Look at the run: $RUN_URL. To resume a paused project, open the Supabase dashboard, choose it and press Resume."
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$msg"; else gh issue create --title "$TITLE" --body "$msg"; fi
+      - name: Close the alert once it works again
+        if: success()
+        run: |
+          for n in $(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[].number'); do gh issue close "$n" --comment "Working again: $RUN_URL"; done
+      # GitHub switches off schedules after 60 days without a commit; re-enabling resets that.
+      - name: Keep this schedule switched on
+        if: always()
+        continue-on-error: true
+        run: gh api -X PUT "repos/$GH_REPO/actions/workflows/keepalive.yml/enable"
