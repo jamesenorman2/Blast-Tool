@@ -8,6 +8,10 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blast Calc">
+<script src="/install.js"></script>
 <title>References &amp; Verification</title>
 <meta name="description" content="Live verification of the Blast Calculator against IATG 01.80, AASTP-1, UFC 3-340-02 and the source spreadsheet, with every reference listed.">
 <style>
@@ -44,6 +48,7 @@ code{font-size:12px;background:var(--head);padding:1px 4px;border-radius:3px}
 @media (max-width:640px){main{padding:12px 16px}.big{font-size:22px}}
 #btUser{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap}
 #btUser button{font-size:12px;padding:3px 8px}
+#install{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--head);color:var(--ink);cursor:pointer}
 .made-by{text-align:center;color:var(--muted);font-size:12px;padding:16px 16px 24px}
 @media print{.made-by{display:block}}
 </style>
@@ -106,6 +111,7 @@ code{font-size:12px;background:var(--head);padding:1px 4px;border-radius:3px}
 <script>
 "use strict";
 const CHANGELOG = [
+  ['1.5.0', 'Installs as an app on Windows, Mac, Android and iPhone: Install app button in the header, and a clear message when there is no connection.'],
   ['1.4.11', 'Supabase keep-alive now runs every 4 hours, checks both projects directly, and raises an alert if a check fails.'],
   ['1.4.10', 'Keep-alive now calls a real database function (public.keepalive) on both Supabase projects, so it always counts as database activity.'],
   ['1.4.9', 'Keep-alive now also pings the Task-Bubbles Supabase project, fails loudly if either is down, and has a GitHub Actions backup schedule.'],

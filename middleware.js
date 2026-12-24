@@ -1,7 +1,7 @@
 // Vercel Routing Middleware: every page except the login page requires a signed-in,
 // allow-listed user. Runs on Vercel's edge before any file is served.
 export const config = {
-  matcher: ['/((?!login\\.html|auth\\.js|api/|favicon\\.ico|icons/|manifest\\.webmanifest).*)'],
+  matcher: ['/((?!login\\.html|auth\\.js|api/|favicon\\.ico|icons/|manifest\\.webmanifest|install\\.js|sw\\.js|offline\\.html).*)'],
 };
 
 const SB_URL = 'https://rabgawsevqkcdpbxzgak.supabase.co';
