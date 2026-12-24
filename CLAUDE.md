@@ -19,7 +19,8 @@ Build step `scripts/build-version.js` (Vercel) writes `version.json`.
 - Vercel Blob's free plan has 10,000 reads a month, shared with James's other apps. Nothing without a cookie may cause a
   read, and made-up cookies are rationed: keep it that way (there are tests).
 - Settings in Vercel, both optional: `ACCESS_PUBLIC_KEY` (the `key` that `/api/session` returns, as JSON; not secret) lets
-  signed-in people carry on if the store cannot be read; `ACCESS_OWNER` (an email) is always an administrator.
+  signed-in people carry on if the store cannot be read; `ACCESS_OWNER` (an email) is always an administrator. Do not set
+  it until the old list has come across (see Changeover), or a new, empty list could start instead.
 - If the list is ever lost: set `ACCESS_OWNER`, redeploy, and that person signs in with Google. A new list starts with them.
 - A live build stops if the store is not connected (`scripts/build-version.js`), so nobody can be locked out by accident.
 - Google sign-in uses the client id in `lib/app.mjs`; `https://<live domain>/login.html` must be on its list of redirect
