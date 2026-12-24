@@ -9,7 +9,7 @@ const PROJECTS = [
     key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InluaHl5bG5zYnZtZGFzeXlhbGNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDg0NjYsImV4cCI6MjEwNzkyNDQ2Nn0.q6WOyDDV_atjALv-U56o8v683n4Jslq_cFrFLUFY3uo' },
 ];
 
-module.exports = async (req, res) => {
+export default async function keepalive(req, res) {
   const results = await Promise.all(PROJECTS.map(async (p) => {
     try {
       const r = await fetch(`${p.url}/rest/v1/rpc/keepalive`, {
@@ -27,4 +27,4 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
   res.end(JSON.stringify({ ok, results, at: new Date().toISOString() }));
-};
+}

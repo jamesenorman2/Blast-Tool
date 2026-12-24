@@ -52,7 +52,6 @@ code{font-size:12px;background:var(--head);padding:1px 4px;border-radius:3px}
 .made-by{text-align:center;color:var(--muted);font-size:12px;padding:16px 16px 24px}
 @media print{.made-by{display:block}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="auth.js"></script>
 </head>
 <body>
@@ -111,6 +110,7 @@ code{font-size:12px;background:var(--head);padding:1px 4px;border-radius:3px}
 <script>
 "use strict";
 const CHANGELOG = [
+  ['1.6.0', 'New sign-in that does not rely on Supabase: use Google, or a one-time link from the administrator, and stay signed in for 90 days after your last visit. Still one list of people for the Blast Calculator and the VDA Tool.'],
   ['1.5.0', 'Installs as an app on Windows, Mac, Android and iPhone: Install app button in the header, and a clear message when there is no connection.'],
   ['1.4.11', 'Supabase keep-alive now runs every 4 hours, checks both projects directly, and raises an alert if a check fails.'],
   ['1.4.10', 'Keep-alive now calls a real database function (public.keepalive) on both Supabase projects, so it always counts as database activity.'],

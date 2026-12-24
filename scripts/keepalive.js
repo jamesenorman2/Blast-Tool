@@ -1,6 +1,6 @@
 // Runs the same check as /api/keepalive straight from GitHub Actions, so it still works
 // if Vercel is down. Tries three times, then exits 1 so the workflow raises an alert.
-const handler = require('../api/keepalive.js');
+import handler from '../api/keepalive.js';
 const wait = Number(process.env.KEEPALIVE_WAIT_MS || 20000);
 const once = async () => {
   let body = '';
