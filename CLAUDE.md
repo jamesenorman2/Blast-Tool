@@ -19,3 +19,6 @@ Build step `scripts/build-version.js` (Vercel) writes `version.json`.
 - Bump the version in BOTH `VERSION` and `APP_VERSION` in index.html on every push (the build fails if they differ), and add a line to CHANGELOG in verification.html.
 - If formulas, coefficients or the explosive library change, update the matching live checks in verification.html.
 - **Always commit and push finished changes to the production branch so the domain is updated.** Then confirm the Vercel deployment reached READY.
+
+## Offline
+- `sw.js` keeps one complete copy of the tool on a signed-in person's device, used only when the network fails (`FILES` lists every file: add new ones there, a test checks). Online, every request still goes through `middleware.js`. The copy is removed on sign-out and when the sign-in page turns someone away (`forgetCopy` in `install.js`), and stops opening after 30 days without a signed-in visit. `login.html` and `admin.html` are never in it.
